@@ -1,0 +1,71 @@
+<!-- CONTACT -->
+<div class="section" id="contact">
+<h2>Get a Quote</h2>
+
+<form onsubmit="sendQuote(); return false;">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<select id="product" onchange="updatePrice()" required>
+<option value="">Select Product</option>
+<option value="200">Black Forest</option>
+<option value="180">Viscon White</option>
+<option value="160">Ivory Yellow</option>
+<option value="250">Jet Black</option>
+<option value="300">Blue Pearl</option>
+</select>
+
+<input type="number" id="quantity" placeholder="Quantity (sq.ft)" oninput="updatePrice()">
+
+<p id="totalPrice">Total Price: ₹0</p>
+
+<textarea id="details" placeholder="Project Details"></textarea>
+
+<button type="submit">Send via WhatsApp</button>
+</form>
+
+<h3>Make Payment</h3>
+<p>Scan & Pay using UPI</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=sakthivelp5457@nyes&pn=SSGraniteShop" alt="UPI QR">
+<p>UPI ID: sakthivelp5457@nyes</p>
+
+<p>📍 Hosur, Tamil Nadu</p>
+<p>📞 9842605457</p>
+
+<iframe src="https://maps.google.com/maps?q=hosur&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="90%" height="250"></iframe>
+
+</div>
+
+<footer>
+<p>© 2026 HR Granite Shop</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919842605457" target="_blank">💬</a>
+
+<script>
+function updatePrice(){
+let price=document.getElementById("product").value;
+let qty=document.getElementById("quantity").value;
+if(price && qty){
+document.getElementById("totalPrice").innerText="Total Price: ₹"+(price*qty);
+}
+}
+
+function sendQuote(){
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let product=document.getElementById("product").options[document.getElementById("product").selectedIndex].text;
+let qty=document.getElementById("quantity").value;
+let total=document.getElementById("totalPrice").innerText;
+let details=document.getElementById("details").value;
+
+let url="https://wa.me/919842605457?text="
++"Name:"+name+"%0aPhone:"+phone+"%0aProduct:"+product+"%0aQty:"+qty+"%0a"+total+"%0aDetails:"+details;
+
+window.open(url,'_blank');
+}
+</script>
+
+</body>
+</html>
